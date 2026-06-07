@@ -1,0 +1,164 @@
+.container {
+  position: fixed;
+  z-index: 1200;
+  width: min(92vw, 420px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.open {
+  opacity: 1;
+  pointer-events: none;
+}
+
+.closed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 14px 12px;
+  border-radius: 12px;
+  border: 1px solid;
+  box-shadow: 0 10px 24px rgba(11, 18, 32, 0.16);
+  background: var(--portal-surface, #ffffff);
+  transition: transform 180ms ease;
+}
+
+.content {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.texts {
+  min-width: 0;
+}
+
+.title {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.message {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.icon {
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.closeButton {
+  border: none;
+  background: transparent;
+  padding: 2px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: inherit;
+
+  &:hover {
+    background: rgba(15, 23, 42, 0.08);
+  }
+}
+
+.success {
+  border-color: #9fd9bb;
+  color: #166534;
+}
+
+.error {
+  border-color: #f5b7b1;
+  color: #991b1b;
+}
+
+.warning {
+  border-color: #f3d08f;
+  color: #92400e;
+}
+
+.info {
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.top-left {
+  top: 16px;
+  left: 16px;
+}
+
+.top-center {
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.top-right {
+  top: 16px;
+  right: 16px;
+}
+
+.bottom-left {
+  bottom: 16px;
+  left: 16px;
+}
+
+.bottom-center {
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bottom-right {
+  bottom: 16px;
+  right: 16px;
+}
+
+:global([data-portal-theme='dark']) .toast {
+  background: var(--portal-surface);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+}
+
+:global([data-portal-theme='dark']) .closeButton:hover {
+  background: rgba(148, 163, 184, 0.16);
+}
+
+:global([data-portal-theme='dark']) .success {
+  border-color: rgba(74, 222, 128, 0.34);
+  color: #bbf7d0;
+}
+
+:global([data-portal-theme='dark']) .error {
+  border-color: rgba(248, 113, 113, 0.34);
+  color: #fecaca;
+}
+
+:global([data-portal-theme='dark']) .warning {
+  border-color: rgba(251, 191, 36, 0.34);
+  color: #fde68a;
+}
+
+:global([data-portal-theme='dark']) .info {
+  border-color: rgba(203, 213, 225, 0.34);
+  color: #cbd5e1;
+}
+
+.top-left.closed .toast,
+.top-center.closed .toast,
+.top-right.closed .toast {
+  transform: translateY(-8px);
+}
+
+.bottom-left.closed .toast,
+.bottom-center.closed .toast,
+.bottom-right.closed .toast {
+  transform: translateY(8px);
+}
